@@ -16,7 +16,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
         return http.authorizeHttpRequests(auth -> {
             auth.requestMatchers("/register", "/login").permitAll();
-            auth.anyRequest().hasRole("USER");
+            auth.anyRequest().authenticated();
         }).formLogin(Customizer.withDefaults()).build();
     }
 
