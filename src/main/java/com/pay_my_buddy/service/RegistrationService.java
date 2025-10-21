@@ -2,6 +2,7 @@ package com.pay_my_buddy.service;
 
 import com.pay_my_buddy.model.User;
 import com.pay_my_buddy.repository.UserRepository;
+import com.pay_my_buddy.service.Dto.RegistrationDto;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
