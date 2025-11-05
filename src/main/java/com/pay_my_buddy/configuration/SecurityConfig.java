@@ -13,11 +13,24 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
-        return http.authorizeHttpRequests(auth -> {
-            auth.requestMatchers("/register", "/login").permitAll();
-            auth.anyRequest().authenticated();
-        }).formLogin(Customizer.withDefaults()).build();
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/register", "/login", "/css/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .loginPage("/login")          // <- désactive la page par défaut
+                        .loginProcessingUrl("/login") // POST géré par Spring Security
+                        .defaultSuccessUrl("/transfer", true)
+                        .failureUrl("/login?error")
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                );
+        return http.build();
     }
 
     @Bean

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <title>Pay My Buddy - Mon profil</title>
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+<header>
+    <div class="logo">Pay My Buddy</div>
+    <nav>
+        <ul>
+            <li><a href="/transfer">Transférer</a></li>
+            <li><a href="/profile" class="active">Profil</a></li>
+            <li><a href="/relation">Ajouter relation</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display: inline; margin: 0;">
+                    <button type="submit" class="logout">Se déconnecter</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+<section class="profile">
+    <div class="info">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" type="text" value="@username">
+        </div>
+
+        <div class="field">
+            <label for="email">Mail</label>
+            <input id="email" type="email" value="nom@domain.com">
+        </div>
+
+        <div class="field">
+            <label for="password">Mot de passe</label>
+            <input id="password" type="password" value="mot de passe">
+        </div>
+    </div>
+    <button type="button" class="action">Modifier</button>
+</section>
+</body>
+</html>

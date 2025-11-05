@@ -1,12 +1,13 @@
 package com.pay_my_buddy.controller;
 
-import com.pay_my_buddy.service.Dto.RegistrationDto;
+import com.pay_my_buddy.service.dto.RegistrationDto;
 import com.pay_my_buddy.service.RegistrationService;
 import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
 import com.pay_my_buddy.service.exception.UsernameAlreadyTakenException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -19,7 +20,8 @@ public class RegistrationController {
     private final RegistrationService registrationService;
 
     @GetMapping
-    public String showRegistrationForm(@ModelAttribute("registration") RegistrationDto form){
+    public String showRegistrationForm(Model model){
+        model.addAttribute("registration", new RegistrationDto("", "", ""));
         return "registration";
     }
 
@@ -41,5 +43,4 @@ public class RegistrationController {
         ra.addFlashAttribute("success", "Compte créé.");
         return "redirect:/transfer";
     }
-
 }

@@ -1,6 +1,6 @@
 package com.pay_my_buddy.repository;
 
-import com.pay_my_buddy.model.User;
+import com.pay_my_buddy.repository.entity.User;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

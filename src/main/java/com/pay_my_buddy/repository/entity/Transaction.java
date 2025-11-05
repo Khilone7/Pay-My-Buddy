@@ -1,4 +1,4 @@
-package com.pay_my_buddy.model;
+package com.pay_my_buddy.repository.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -23,10 +23,10 @@ public class Transaction {
     private Long fee;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "Sender")
+    @JoinColumn(name = "Sender_ID")
     private User sender;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "Receiver")
+    @JoinColumn(name = "Receiver_ID")
     private User receiver;
 }

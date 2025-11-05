@@ -1,8 +1,8 @@
 package com.pay_my_buddy.service;
 
-import com.pay_my_buddy.model.User;
+import com.pay_my_buddy.repository.entity.User;
 import com.pay_my_buddy.repository.UserRepository;
-import com.pay_my_buddy.service.Dto.RegistrationDto;
+import com.pay_my_buddy.service.dto.RegistrationDto;
 import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
 import com.pay_my_buddy.service.exception.UsernameAlreadyTakenException;
 import jakarta.transaction.Transactional;
@@ -19,11 +19,16 @@ public class RegistrationService {
 
     @Transactional
     public void register(RegistrationDto req) {
-        if (userRepository.existsByUsername(req.username()))
-            throw new UsernameAlreadyTakenException("Username '" + req.username() + "' already exists");
 
-        if (userRepository.existsByEmail(req.email()))
+        boolean emailExists = userRepository.existsByEmail(req.email());
+        boolean usernameExists = userRepository.existsByUsername(req.username());
+
+        if (usernameExists){
+            throw new UsernameAlreadyTakenException("Username '" + req.username() + "' already exists");
+        }
+        if (emailExists) {
             throw new EmailAlreadyUsedException("Email '" + req.email() + "'already used");
+        }
 
         User u = new User();
         u.setUsername(req.username());

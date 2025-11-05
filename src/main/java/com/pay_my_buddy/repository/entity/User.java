@@ -1,4 +1,4 @@
-package com.pay_my_buddy.model;
+package com.pay_my_buddy.repository.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;

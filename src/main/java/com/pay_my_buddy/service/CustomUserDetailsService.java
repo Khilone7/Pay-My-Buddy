@@ -1,6 +1,6 @@
 package com.pay_my_buddy.service;
 
-import com.pay_my_buddy.model.User;
+import com.pay_my_buddy.repository.entity.User;
 import com.pay_my_buddy.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

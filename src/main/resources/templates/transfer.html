@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <title>Pay My Buddy - Transfert</title>
+    <link rel="stylesheet" href="/css/transfer.css">
+</head>
+<body>
+<header>
+    <div class="logo">Pay My Buddy</div>
+    <nav>
+        <ul>
+            <li><a href="/transfer" class="active">Transférer</a></li>
+            <li><a href="/profile">Profil</a></li>
+            <li><a href="/relation">Ajouter relation</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display: inline; margin: 0;">
+                    <button type="submit" class="logout">Se déconnecter</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="wrap">
+    <form class="transfer" action="/transfer" method="post">
+        <div class="inputs">
+            <select name="relation">
+                <option>Sélectionner une relation</option>
+            </select>
+
+            <input name="description" placeholder="Description"/>
+
+            <input name="amount" type="number" step="10" placeholder="0€"/>
+        </div>
+
+        <button type="submit">Payer</button>
+    </form>
+
+    <section class="history">
+        <h2>Mes Transactions</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Relations</th>
+                <th>Description</th>
+                <th>Montant</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Laure-Anne</td>
+                <td>Restaurant</td>
+                <td>10€</td>
+            </tr>
+            <tr>
+                <td>Clara</td>
+                <td>Voyage</td>
+                <td>25€</td>
+            </tr>
+            <tr>
+                <td>Luc</td>
+                <td>Billets de cinéma</td>
+                <td>8€</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
