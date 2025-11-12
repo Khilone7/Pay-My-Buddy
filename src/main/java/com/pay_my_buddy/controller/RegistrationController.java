@@ -4,8 +4,12 @@ import com.pay_my_buddy.service.dto.RegistrationDto;
 import com.pay_my_buddy.service.RegistrationService;
 import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
 import com.pay_my_buddy.service.exception.UsernameAlreadyTakenException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,11 +32,15 @@ public class RegistrationController {
     @PostMapping
     public String userRegistration(@Valid @ModelAttribute("registration") RegistrationDto req,
                                    BindingResult br,
-                                   RedirectAttributes ra){
+                                   RedirectAttributes ra,
+                                   HttpServletRequest request){
         if (br.hasErrors()) return "registration";
 
         try {
             registrationService.register(req);
+            SecurityContext context = SecurityContextHolder.getContext();
+            HttpSession session = request.getSession(true);
+            session.setAttribute("SPRING_SECURITY_CONTEXT", context);
         }catch (UsernameAlreadyTakenException e) {
             br.rejectValue("username", "taken", "Nom d’utilisateur déjà pris");
             return "registration";
