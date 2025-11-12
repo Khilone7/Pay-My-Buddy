@@ -9,8 +9,8 @@
 <main>
     <div class="card">
         <div class="brand">Pay My Buddy</div>
-        <form th:action="@{/register}" th:object="${registration}" method="post">
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <form action="#" th:action="@{/register}" th:object="${registration}" method="post">
+            <!-- <input type="hidden"th:name="${_csrf.parameterName}" th:value="${_csrf.token}  "/> -->
             <div class="fields">
 
                 <label th:for="*{username}">Nom d’utilisateur</label>
@@ -25,7 +25,7 @@
                 <input type="password" th:field="*{password}" placeholder="Mot de passe" th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'"/>
                 <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
 
-                <a class="login-link" href="/login" th:href="@{/login}">Se connecter</a>
+                <a class="login-link" th:href="@{/login}">Se connecter</a>
             </div>
             <div class="actions">
                 <button type="submit">S'inscrire</button>

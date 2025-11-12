@@ -3,6 +3,7 @@ package com.pay_my_buddy.repository.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -24,6 +25,9 @@ public class User {
 
     @Column(name = "Password")
     private String password;
+
+    @Column(name = "Money")
+    private BigDecimal money;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(

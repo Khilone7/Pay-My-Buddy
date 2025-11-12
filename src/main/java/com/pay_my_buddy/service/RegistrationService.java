@@ -7,6 +7,10 @@ import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
 import com.pay_my_buddy.service.exception.UsernameAlreadyTakenException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +20,8 @@ public class RegistrationService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final CustomUserDetailsService customUserDetailsService;
+    private final DefaultAuthenticationEventPublisher authenticationEventPublisher;
 
     @Transactional
     public void register(RegistrationDto req) {
@@ -34,7 +40,9 @@ public class RegistrationService {
         u.setUsername(req.username());
         u.setEmail(req.email());
         u.setPassword(passwordEncoder.encode(req.password()));
-
         userRepository.save(u);
+        UserDetails userDetails = customUserDetailsService.loadUserByUsername(req.username());
+        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 }

@@ -3,6 +3,7 @@ package com.pay_my_buddy.configuration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
@@ -20,7 +21,7 @@ public class AutoLoggingConfig {
     @Around("appLayers()")
     public Object logAround(ProceedingJoinPoint joinPoint) throws Throwable {
         // On récupère les infos de la méthode
-        var signature = (org.aspectj.lang.reflect.MethodSignature) joinPoint.getSignature();
+        Signature signature = joinPoint.getSignature();
         Class<?> declaringType = signature.getDeclaringType();
         String className = declaringType.getSimpleName();
         String methodName = signature.getName();

@@ -3,6 +3,8 @@ package com.pay_my_buddy.repository.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 @Data
 @Entity
 @Table(name = "transaction")
@@ -17,10 +19,10 @@ public class Transaction {
     private String description;
 
     @Column(name = "Amount")
-    private Long amount;
+    private BigDecimal amount;
 
     @Column(name = "Fee")
-    private Long fee;
+    private BigDecimal fee;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "Sender_ID")
