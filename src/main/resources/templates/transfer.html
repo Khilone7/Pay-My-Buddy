@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8"/>
     <title>Pay My Buddy - Transfert</title>
-    <link rel="stylesheet" href="/css/transfer.css">
+    <link rel="stylesheet" th:href="@{/css/transfer.css}">
 </head>
 <body>
 <header>
@@ -22,10 +22,13 @@
     </nav>
 </header>
 <main class="wrap">
-    <form class="transfer" action="/transfer" method="post">
+    <form class="transfer" th:action="@{/transfer}" method="post">
         <div class="inputs">
-            <select name="relation">
-                <option>Sélectionner une relation</option>
+            <select name="receiverUsername">
+                <option value="">Sélectionner une relation</option>
+                <option th:each="relation : ${relations}"
+                        th:value="${relation.username}"
+                        th:text="${relation.username}"></option>
             </select>
 
             <input name="description" placeholder="Description"/>
@@ -35,6 +38,11 @@
 
         <button type="submit">Payer</button>
     </form>
+
+    <div class="flash">
+        <div th:if="${success}" class="msg success" th:text="${success}"></div>
+        <div th:if="${error}" class="msg error" th:text="${error}"></div>
+    </div>
 
     <section class="history">
         <h2>Mes Transactions</h2>
@@ -47,20 +55,24 @@
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td>Laure-Anne</td>
-                <td>Restaurant</td>
-                <td>10€</td>
+            <tr th:each="transaction : ${transactions}">
+                <!-- Afficher le nom du contact (sender ou receiver selon le cas) -->
+                <td th:text="${transaction.relation}"></td>
+
+                <!-- Description -->
+                <td th:text="${transaction.description}"></td>
+
+                <!-- Montant avec + ou - selon si c'est envoyé ou reçu -->
+                <td th:classappend="${transaction.type == 'Sent' ? 'Sent' : 'Received'}">
+                    <span th:text="${transaction.type == 'Sent' ? '-' : '+'} + ${transaction.amount} + ' €'"></span>
+                </td>
             </tr>
-            <tr>
-                <td>Clara</td>
-                <td>Voyage</td>
-                <td>25€</td>
-            </tr>
-            <tr>
-                <td>Luc</td>
-                <td>Billets de cinéma</td>
-                <td>8€</td>
+
+            <!-- Message si aucune transaction -->
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="3" style="text-align: center; color: #999;">
+                    Aucune transaction pour le moment
+                </td>
             </tr>
             </tbody>
         </table>

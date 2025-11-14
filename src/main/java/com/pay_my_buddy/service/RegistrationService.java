@@ -14,6 +14,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+
 @Service
 @RequiredArgsConstructor
 public class RegistrationService {
@@ -40,6 +42,7 @@ public class RegistrationService {
         u.setUsername(req.username());
         u.setEmail(req.email());
         u.setPassword(passwordEncoder.encode(req.password()));
+        u.setMoney(BigDecimal.valueOf(0));
         userRepository.save(u);
         UserDetails userDetails = customUserDetailsService.loadUserByUsername(req.username());
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

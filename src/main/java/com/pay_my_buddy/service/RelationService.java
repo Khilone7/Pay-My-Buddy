@@ -12,13 +12,13 @@ public class RelationService {
 
     private final UserRepository userRepository;
 
-    public void addRelation(Long followerID , String email){
-        User follower = userRepository.findById(followerID)
-                .orElseThrow(() -> new EntityNotFoundException("Follower not found with ID: " + followerID));
-        User followee = userRepository.findByEmail(email)
-                .orElseThrow(() -> new EntityNotFoundException("Followee not found with email: " + email));
+    public void addRelation(String followeeEmail, String followerName){
+        User follower = userRepository.findByUsername(followerName)
+                .orElseThrow(() -> new EntityNotFoundException("Follower not found with username: " + followerName));
+        User followee = userRepository.findByEmail(followeeEmail)
+                .orElseThrow(() -> new EntityNotFoundException("Followee not found with email: " + followeeEmail));
         if (!follower.getId().equals(followee.getId())){
-            follower.getContact().add(followee);
+            follower.getRelation().add(followee);
             userRepository.save(follower);
         }
     }

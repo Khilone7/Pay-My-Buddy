@@ -35,5 +35,5 @@ public class User {
             joinColumns = @JoinColumn(name = "Follower_ID"),
             inverseJoinColumns = @JoinColumn(name = "Followee_ID")
     )
-    private Set<User> contact = new HashSet<>();
+    private Set<User> relation = new HashSet<>();
 }
