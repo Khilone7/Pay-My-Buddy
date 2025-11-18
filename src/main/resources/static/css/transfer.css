@@ -142,6 +142,13 @@ tr:last-child td {
     border-bottom: none;
 }
 
+.description {
+    width: 50%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
 .flash {
     position: absolute;
     top: 6rem;

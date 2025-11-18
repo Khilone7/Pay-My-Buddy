@@ -33,7 +33,7 @@
 
             <input name="description" placeholder="Description"/>
 
-            <input name="amount" type="number" step="10" placeholder="0€"/>
+            <input name="amount" type="number" step="0.01" placeholder="0€"/>
         </div>
 
         <button type="submit">Payer</button>
@@ -60,7 +60,7 @@
                 <td th:text="${transaction.relation}"></td>
 
                 <!-- Description -->
-                <td th:text="${transaction.description}"></td>
+                <td class="description" th:text="${transaction.description}"></td>
 
                 <!-- Montant avec + ou - selon si c'est envoyé ou reçu -->
                 <td th:classappend="${transaction.type == 'Sent' ? 'Sent' : 'Received'}">

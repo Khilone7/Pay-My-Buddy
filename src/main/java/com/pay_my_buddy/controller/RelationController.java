@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/relation")
@@ -25,9 +26,15 @@ public class RelationController {
     }
 
     @PostMapping
-    public String addRelation(@RequestParam String email, Authentication authentication) {
+    public String addRelation(@RequestParam String email, Authentication authentication , RedirectAttributes ra) {
         String currentUsername = authentication.getName();
-        relationService.addRelation(email,currentUsername);
+
+        try {
+            relationService.addRelation(email, currentUsername);
+            ra.addFlashAttribute("success", "Relation " + email + " ajouté avec succès !");
+        }catch (EntityNotFoundException e){
+            ra.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/relation";
     }
 }

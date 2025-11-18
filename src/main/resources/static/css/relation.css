@@ -77,3 +77,29 @@ a {
     font-size: 1rem;
     font-weight: 600;
 }
+
+.flash {
+    position: absolute;
+    top: 12rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.msg {
+    padding: 0.8rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.success {
+    background: #2ecc71;
+}
+
+.error {
+    background: #e74c3c;
+}

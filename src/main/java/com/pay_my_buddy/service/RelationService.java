@@ -16,7 +16,7 @@ public class RelationService {
         User follower = userRepository.findByUsername(followerName)
                 .orElseThrow(() -> new EntityNotFoundException("Follower not found with username: " + followerName));
         User followee = userRepository.findByEmail(followeeEmail)
-                .orElseThrow(() -> new EntityNotFoundException("Followee not found with email: " + followeeEmail));
+                .orElseThrow(() -> new EntityNotFoundException("Aucun utilisateur avec l'adresse: " + followeeEmail));
         if (!follower.getId().equals(followee.getId())){
             follower.getRelation().add(followee);
             userRepository.save(follower);

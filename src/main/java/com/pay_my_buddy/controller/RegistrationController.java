@@ -45,7 +45,7 @@ public class RegistrationController {
             br.rejectValue("username", "taken", "Nom d’utilisateur déjà pris");
             return "registration";
         } catch (EmailAlreadyUsedException e) {
-            br.rejectValue("email", "used", "Email déjà utilisé");
+            br.rejectValue("email", "used", "E-mail déjà utilisé");
             return "registration";
         }
         ra.addFlashAttribute("success", "Compte créé.");
