@@ -53,7 +53,7 @@ a {
     margin-left: 2rem;
 }
 
-.profile {
+.profile form{
     display: flex;
     justify-content: center;
     margin-top: 12rem;
@@ -62,6 +62,7 @@ a {
 input {
     border: none;
     padding: 0.3rem 0.5rem;
+    color: black;
 }
 
 .info {
@@ -90,8 +91,32 @@ input {
     transform: translateY(-50%);
 }
 
-/*
-#0D99FF
-#207FEE
-#828282
- */
+input:focus::placeholder {
+    opacity: 0.4;
+}
+
+.flash {
+    position: absolute;
+    top: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.msg {
+    padding: 0.8rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.success {
+    background: #2ecc71;
+}
+
+.error {
+    background: #e74c3c;
+}

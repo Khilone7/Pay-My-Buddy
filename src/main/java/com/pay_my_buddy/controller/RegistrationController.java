@@ -3,7 +3,7 @@ package com.pay_my_buddy.controller;
 import com.pay_my_buddy.service.dto.RegistrationDto;
 import com.pay_my_buddy.service.RegistrationService;
 import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
-import com.pay_my_buddy.service.exception.UsernameAlreadyTakenException;
+import com.pay_my_buddy.service.exception.UsernameAlreadyUsedException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -30,10 +30,8 @@ public class RegistrationController {
     }
 
     @PostMapping
-    public String userRegistration(@Valid @ModelAttribute("registration") RegistrationDto req,
-                                   BindingResult br,
-                                   RedirectAttributes ra,
-                                   HttpServletRequest request){
+    public String userRegistration(@Valid @ModelAttribute("registration") RegistrationDto req, BindingResult br,
+                                   RedirectAttributes ra, HttpServletRequest request){
         if (br.hasErrors()) return "registration";
 
         try {
@@ -41,7 +39,7 @@ public class RegistrationController {
             SecurityContext context = SecurityContextHolder.getContext();
             HttpSession session = request.getSession(true);
             session.setAttribute("SPRING_SECURITY_CONTEXT", context);
-        }catch (UsernameAlreadyTakenException e) {
+        }catch (UsernameAlreadyUsedException e) {
             br.rejectValue("username", "taken", "Nom d’utilisateur déjà pris");
             return "registration";
         } catch (EmailAlreadyUsedException e) {

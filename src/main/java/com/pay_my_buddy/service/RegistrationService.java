@@ -4,7 +4,7 @@ import com.pay_my_buddy.repository.entity.User;
 import com.pay_my_buddy.repository.UserRepository;
 import com.pay_my_buddy.service.dto.RegistrationDto;
 import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
-import com.pay_my_buddy.service.exception.UsernameAlreadyTakenException;
+import com.pay_my_buddy.service.exception.UsernameAlreadyUsedException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
@@ -28,11 +28,11 @@ public class RegistrationService {
     @Transactional
     public void register(RegistrationDto req) {
 
-        boolean emailExists = userRepository.existsByEmail(req.email());
         boolean usernameExists = userRepository.existsByUsername(req.username());
+        boolean emailExists = userRepository.existsByEmail(req.email());
 
         if (usernameExists){
-            throw new UsernameAlreadyTakenException("Username '" + req.username() + "' already exists");
+            throw new UsernameAlreadyUsedException("Username '" + req.username() + "' already exists");
         }
         if (emailExists) {
             throw new EmailAlreadyUsedException("Email '" + req.email() + "'already used");
