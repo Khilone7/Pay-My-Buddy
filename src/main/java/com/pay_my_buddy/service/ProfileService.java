@@ -23,16 +23,14 @@ public class ProfileService {
     private final BCryptPasswordEncoder passwordEncoder;
     private final CustomUserDetailsService customUserDetailsService;
 
-    public boolean updateProfile(String currentUsername, ProfileUpdateDto newProfile) {
+    public void updateProfile(String currentUsername, ProfileUpdateDto newProfile) {
         User user = userRepository.findByUsername(currentUsername)
                 .orElseThrow(() -> new EntityNotFoundException("User not found with username: " + currentUsername));
-
-        boolean usernameChanged = false;
 
         if (!newProfile.username().isBlank()) {
             validateUsername(newProfile.username());
             String newUsername = newProfile.username();
-            usernameChanged = !newUsername.equals(user.getUsername());
+            boolean usernameChanged = !newUsername.equals(user.getUsername());
 
             if (usernameChanged && userRepository.existsByUsername(newUsername)) {
                 throw new UsernameAlreadyUsedException("Username '" + newUsername + "' already exists");
@@ -60,7 +58,6 @@ public class ProfileService {
         UserDetails userDetails = customUserDetailsService.loadUserByUsername(user.getUsername());
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        return usernameChanged;
     }
 
     private void validateUsername(String username) {
