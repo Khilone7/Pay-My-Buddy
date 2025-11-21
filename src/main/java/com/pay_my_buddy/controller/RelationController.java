@@ -1,8 +1,7 @@
 package com.pay_my_buddy.controller;
 
-import com.pay_my_buddy.repository.UserRepository;
-import com.pay_my_buddy.repository.entity.User;
 import com.pay_my_buddy.service.RelationService;
+import com.pay_my_buddy.service.exception.SelfAddExeption;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -33,6 +32,8 @@ public class RelationController {
             relationService.addRelation(email, currentUsername);
             ra.addFlashAttribute("success", "Relation " + email + " ajouté avec succès !");
         }catch (EntityNotFoundException e){
+            ra.addFlashAttribute("error", e.getMessage());
+        }catch (SelfAddExeption e) {
             ra.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/relation";

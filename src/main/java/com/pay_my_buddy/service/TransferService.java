@@ -4,7 +4,7 @@ import com.pay_my_buddy.repository.TransactionRepository;
 import com.pay_my_buddy.repository.UserRepository;
 import com.pay_my_buddy.repository.entity.Transaction;
 import com.pay_my_buddy.repository.entity.User;
-import com.pay_my_buddy.service.dto.TransactionHistoryDTO;
+import com.pay_my_buddy.service.dto.TransactionHistoryDto;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -58,7 +58,7 @@ public class TransferService {
         return user.getRelation();
     }
 
-    public List<TransactionHistoryDTO> getLastTransactionsByUser(String username){
+    public List<TransactionHistoryDto> getLastTransactionsByUser(String username){
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new EntityNotFoundException("User not found with username: " + username));
         List<Transaction> transactions = transactionRepository.findTransactionByUser(user);
@@ -68,7 +68,7 @@ public class TransferService {
                 .toList();
     }
 
-    private TransactionHistoryDTO mapToDTO(Transaction transaction, User currentUser) {
+    private TransactionHistoryDto mapToDTO(Transaction transaction, User currentUser) {
         boolean isSender = transaction.getSender().getId().equals(currentUser.getId());
 
         String type = isSender ? "Sent" : "Received";
@@ -77,6 +77,6 @@ public class TransferService {
                 transaction.getReceiver().getUsername():
                 transaction.getSender().getUsername();
 
-        return new TransactionHistoryDTO(relation, transaction.getDescription(), transaction.getAmount(), type);
+        return new TransactionHistoryDto(relation, transaction.getDescription(), transaction.getAmount(), type);
     }
 }

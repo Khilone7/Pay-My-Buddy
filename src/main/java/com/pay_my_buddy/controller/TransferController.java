@@ -2,7 +2,7 @@ package com.pay_my_buddy.controller;
 
 import com.pay_my_buddy.repository.entity.User;
 import com.pay_my_buddy.service.TransferService;
-import com.pay_my_buddy.service.dto.TransactionHistoryDTO;
+import com.pay_my_buddy.service.dto.TransactionHistoryDto;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -29,7 +29,7 @@ public class TransferController {
         Set<User> relations = transferService.getRelationByUser(username);
         model.addAttribute("relations", relations);
 
-        List<TransactionHistoryDTO> transactions = transferService.getLastTransactionsByUser(username);
+        List<TransactionHistoryDto> transactions = transferService.getLastTransactionsByUser(username);
         model.addAttribute("transactions", transactions);
 
         return "transfer";

@@ -7,7 +7,6 @@ import com.pay_my_buddy.service.exception.EmailAlreadyUsedException;
 import com.pay_my_buddy.service.exception.UsernameAlreadyUsedException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -23,7 +22,6 @@ public class RegistrationService {
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
     private final CustomUserDetailsService customUserDetailsService;
-    private final DefaultAuthenticationEventPublisher authenticationEventPublisher;
 
     @Transactional
     public void register(RegistrationDto req) {

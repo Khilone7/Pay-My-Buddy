@@ -4,7 +4,7 @@ import com.pay_my_buddy.repository.TransactionRepository;
 import com.pay_my_buddy.repository.UserRepository;
 import com.pay_my_buddy.repository.entity.Transaction;
 import com.pay_my_buddy.repository.entity.User;
-import com.pay_my_buddy.service.dto.TransactionHistoryDTO;
+import com.pay_my_buddy.service.dto.TransactionHistoryDto;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -115,9 +115,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
         // When & Then
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            transferService.moneyTransfer("unknown", "jane", new BigDecimal("100"), "Test");
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+                transferService.moneyTransfer("unknown", "jane", new BigDecimal("100"), "Test"));
 
         assertTrue(exception.getMessage().contains("Sender not found with username: unknown"));
         verify(transactionRepository, never()).save(any());
@@ -131,9 +130,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
         // When & Then
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            transferService.moneyTransfer("john", "unknown", new BigDecimal("100"), "Test");
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+                transferService.moneyTransfer("john", "unknown", new BigDecimal("100"), "Test"));
 
         assertTrue(exception.getMessage().contains("Veuillez sélectionner un destinataire"));
         verify(transactionRepository, never()).save(any());
@@ -147,9 +145,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("jane")).thenReturn(Optional.of(receiver));
 
         // When & Then
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            transferService.moneyTransfer("john", "jane", null, "Test");
-        });
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+                transferService.moneyTransfer("john", "jane", null, "Test"));
 
         assertEquals("Le montant doit être positif", exception.getMessage());
         verify(transactionRepository, never()).save(any());
@@ -163,9 +160,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("jane")).thenReturn(Optional.of(receiver));
 
         // When & Then
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            transferService.moneyTransfer("john", "jane", new BigDecimal("-50"), "Test");
-        });
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+                transferService.moneyTransfer("john", "jane", new BigDecimal("-50"), "Test"));
 
         assertEquals("Le montant doit être positif", exception.getMessage());
         verify(transactionRepository, never()).save(any());
@@ -180,9 +176,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("jane")).thenReturn(Optional.of(receiver));
 
         // When & Then
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            transferService.moneyTransfer("john", "jane", amount, "Test");
-        });
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+                transferService.moneyTransfer("john", "jane", amount, "Test"));
 
         assertTrue(exception.getMessage().contains("Solde insuffisant"));
         assertTrue(exception.getMessage().contains("200.00"));
@@ -224,9 +219,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
         // When & Then
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            transferService.getRelationByUser("unknown");
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+                transferService.getRelationByUser("unknown"));
 
         assertTrue(exception.getMessage().contains("User not found with username: unknown"));
     }
@@ -256,19 +250,19 @@ class TransferServiceTest {
         when(transactionRepository.findTransactionByUser(sender)).thenReturn(transactions);
 
         // When
-        List<TransactionHistoryDTO> result = transferService.getLastTransactionsByUser("john");
+        List<TransactionHistoryDto> result = transferService.getLastTransactionsByUser("john");
 
         // Then
         assertNotNull(result);
         assertEquals(2, result.size());
 
-        TransactionHistoryDTO sentDTO = result.get(0);
+        TransactionHistoryDto sentDTO = result.getFirst();
         assertEquals("jane", sentDTO.relation());
         assertEquals("Payment sent", sentDTO.description());
         assertEquals(new BigDecimal("50.00"), sentDTO.amount());
         assertEquals("Sent", sentDTO.type());
 
-        TransactionHistoryDTO receivedDTO = result.get(1);
+        TransactionHistoryDto receivedDTO = result.get(1);
         assertEquals("jane", receivedDTO.relation());
         assertEquals("Payment received", receivedDTO.description());
         assertEquals(new BigDecimal("30.00"), receivedDTO.amount());
@@ -282,7 +276,7 @@ class TransferServiceTest {
         when(transactionRepository.findTransactionByUser(sender)).thenReturn(Collections.emptyList());
 
         // When
-        List<TransactionHistoryDTO> result = transferService.getLastTransactionsByUser("john");
+        List<TransactionHistoryDto> result = transferService.getLastTransactionsByUser("john");
 
         // Then
         assertNotNull(result);
@@ -295,9 +289,8 @@ class TransferServiceTest {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
         // When & Then
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            transferService.getLastTransactionsByUser("unknown");
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+                transferService.getLastTransactionsByUser("unknown"));
 
         assertTrue(exception.getMessage().contains("User not found with username: unknown"));
     }

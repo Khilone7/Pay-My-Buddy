@@ -12,7 +12,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
@@ -33,9 +32,6 @@ class RegistrationServiceTest {
 
     @Mock
     private CustomUserDetailsService customUserDetailsService;
-
-    @Mock
-    private DefaultAuthenticationEventPublisher authenticationEventPublisher;
 
     @Mock
     private UserDetails userDetails;

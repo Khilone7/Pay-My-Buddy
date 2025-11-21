@@ -242,9 +242,8 @@ class ProfileServiceTest {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
         // When & Then
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            profileService.updateProfile("unknown", dto);
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+                profileService.updateProfile("unknown", dto));
 
         assertTrue(exception.getMessage().contains("User not found with username: unknown"));
         verify(userRepository, never()).save(any());
@@ -261,9 +260,8 @@ class ProfileServiceTest {
         when(userRepository.existsByUsername("existinguser")).thenReturn(true);
 
         // When & Then
-        UsernameAlreadyUsedException exception = assertThrows(UsernameAlreadyUsedException.class, () -> {
-            profileService.updateProfile("john", dto);
-        });
+        UsernameAlreadyUsedException exception = assertThrows(UsernameAlreadyUsedException.class, () ->
+                profileService.updateProfile("john", dto));
 
         assertEquals("Username 'existinguser' already exists", exception.getMessage());
         verify(userRepository, never()).save(any());
@@ -280,9 +278,8 @@ class ProfileServiceTest {
         when(userRepository.existsByEmail("existing@test.com")).thenReturn(true);
 
         // When & Then
-        EmailAlreadyUsedException exception = assertThrows(EmailAlreadyUsedException.class, () -> {
-            profileService.updateProfile("john", dto);
-        });
+        EmailAlreadyUsedException exception = assertThrows(EmailAlreadyUsedException.class, () ->
+                profileService.updateProfile("john", dto));
 
         assertEquals("Email 'existing@test.com' already exists", exception.getMessage());
         verify(userRepository, never()).save(any());
@@ -298,9 +295,8 @@ class ProfileServiceTest {
         when(userRepository.findByUsername("john")).thenReturn(Optional.of(user));
 
         // When & Then
-        InvalidUsernameException exception = assertThrows(InvalidUsernameException.class, () -> {
-            profileService.updateProfile("john", dto);
-        });
+        InvalidUsernameException exception = assertThrows(InvalidUsernameException.class, () ->
+                profileService.updateProfile("john", dto));
 
         assertEquals("Username must be between 3 and 15 characters", exception.getMessage());
         verify(userRepository, never()).save(any());
@@ -316,9 +312,8 @@ class ProfileServiceTest {
         when(userRepository.findByUsername("john")).thenReturn(Optional.of(user));
 
         // When & Then
-        InvalidUsernameException exception = assertThrows(InvalidUsernameException.class, () -> {
-            profileService.updateProfile("john", dto);
-        });
+        InvalidUsernameException exception = assertThrows(InvalidUsernameException.class, () ->
+                profileService.updateProfile("john", dto));
 
         assertEquals("Username must be between 3 and 15 characters", exception.getMessage());
         verify(userRepository, never()).save(any());
@@ -334,9 +329,8 @@ class ProfileServiceTest {
         when(userRepository.findByUsername("john")).thenReturn(Optional.of(user));
 
         // When & Then
-        InvalidPasswordException exception = assertThrows(InvalidPasswordException.class, () -> {
-            profileService.updateProfile("john", dto);
-        });
+        InvalidPasswordException exception = assertThrows(InvalidPasswordException.class, () ->
+                profileService.updateProfile("john", dto));
 
         assertEquals("Password must be between 3 and 30 characters", exception.getMessage());
         verify(userRepository, never()).save(any());
@@ -352,9 +346,8 @@ class ProfileServiceTest {
         when(userRepository.findByUsername("john")).thenReturn(Optional.of(user));
 
         // When & Then
-        InvalidPasswordException exception = assertThrows(InvalidPasswordException.class, () -> {
-            profileService.updateProfile("john", dto);
-        });
+        InvalidPasswordException exception = assertThrows(InvalidPasswordException.class, () ->
+                profileService.updateProfile("john", dto));
 
         assertEquals("Password must be between 3 and 30 characters", exception.getMessage());
         verify(userRepository, never()).save(any());
@@ -382,9 +375,8 @@ class ProfileServiceTest {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
         // When & Then
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
-            profileService.getEmailByUsername("unknown");
-        });
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+                profileService.getEmailByUsername("unknown"));
 
         assertTrue(exception.getMessage().contains("User not found with username: unknown"));
     }

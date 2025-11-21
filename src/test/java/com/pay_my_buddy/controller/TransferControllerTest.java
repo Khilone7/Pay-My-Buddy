@@ -2,7 +2,7 @@ package com.pay_my_buddy.controller;
 
 import com.pay_my_buddy.repository.entity.User;
 import com.pay_my_buddy.service.TransferService;
-import com.pay_my_buddy.service.dto.TransactionHistoryDTO;
+import com.pay_my_buddy.service.dto.TransactionHistoryDto;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,9 +49,9 @@ class TransferControllerTest {
 
         Set<User> relations = new HashSet<>(Set.of(relation1, relation2));
 
-        TransactionHistoryDTO transaction1 = new TransactionHistoryDTO("jane", "Remboursement", new BigDecimal("50.00"), "Sent");
-        TransactionHistoryDTO transaction2 = new TransactionHistoryDTO("bob", "Cadeau", new BigDecimal("20.00"), "Received");
-        List<TransactionHistoryDTO> transactions = List.of(transaction1, transaction2);
+        TransactionHistoryDto transaction1 = new TransactionHistoryDto("jane", "Remboursement", new BigDecimal("50.00"), "Sent");
+        TransactionHistoryDto transaction2 = new TransactionHistoryDto("bob", "Cadeau", new BigDecimal("20.00"), "Received");
+        List<TransactionHistoryDto> transactions = List.of(transaction1, transaction2);
 
         when(transferService.getRelationByUser("john")).thenReturn(relations);
         when(transferService.getLastTransactionsByUser("john")).thenReturn(transactions);
