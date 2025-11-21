@@ -1,3 +1,4 @@
 # Pay-My-Buddy
 
-<img width="781" height="342" alt="image" src="https://github.com/user-attachments/assets/76e0f7d4-ad1b-4beb-ad94-a4568ac9adda" />
+<img width="1073" height="522" alt="image" src="https://github.com/user-attachments/assets/40e1b5fc-1b3f-4608-810d-f58600619cc3" />
+
