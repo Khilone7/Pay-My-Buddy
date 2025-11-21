@@ -9,15 +9,41 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
 
+/**
+ * Automatic logging aspect for the application.
+ *
+ * <p>This aspect intercepts execution of methods located in the root package
+ * com.pay_my_buddy and its subpackages to log method entry, exit and exceptions
+ * with appropriate detail. It also measures method execution time.</p>
+ *
+ * <p>The layer (CONTROLLER/SERVICE/REPOSITORY/OTHER) is resolved from the
+ * package name of the class declaring the intercepted method.</p>
+ */
 @Aspect
 @Component
-public class AutoLoggingConfig {
+public class AutoLoggingAspect {
 
-    private static final Logger logger = LogManager.getLogger(AutoLoggingConfig.class);
+    private static final Logger logger = LogManager.getLogger(AutoLoggingAspect.class);
 
+    /**
+     * Pointcut targeting all classes in the com.pay_my_buddy package and its subpackages.
+     *
+     * <p>Used to apply logging around methods of the application's layers.</p>
+     */
     @Pointcut("within(com.pay_my_buddy..*)")
     public void appLayers() {}
 
+    /**
+     * Around advice applied to methods matched by the appLayers pointcut.
+     *
+     * <p>Logs an entry message before method execution. After execution, logs an exit
+     * message including the elapsed time in milliseconds. If an exception occurs,
+     * it is logged and rethrown.</p>
+     *
+     * @param joinPoint the intercepted join point providing the method context
+     * @return the value returned by the intercepted method
+     * @throws Throwable if the intercepted method throws an exception
+     */
     @Around("appLayers()")
     public Object logAround(ProceedingJoinPoint joinPoint) throws Throwable {
         // On récupère les infos de la méthode
@@ -49,6 +75,16 @@ public class AutoLoggingConfig {
         }
     }
 
+    /**
+     * Resolves the application layer name based on the package of the given class.
+     *
+     * <p>Returns "CONTROLLER" if the package contains ".controller", "SERVICE" if
+     * it contains ".service", "REPOSITORY" if it contains ".repository", and
+     * "OTHER" otherwise.</p>
+     *
+     * @param type the class for which to determine the application layer
+     * @return a string representing the application layer
+     */
     private String resolveLayer(Class<?> type) {
         String packageName = type.getPackageName();
         if (packageName.contains(".controller")) {

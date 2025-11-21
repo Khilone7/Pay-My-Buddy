@@ -7,6 +7,11 @@ import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Application user entity holding authentication and balance information.
+ * <p>
+ * The relation set models user connections (follower → followee) as a many-to-many association.
+ */
 @Data
 @Entity
 @Table(name = "user")

@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+ /**
+  * Manages display and submission of the user profile form.
+  * <p>
+  * Provides endpoints to show current profile data and process profile updates,
+  * handling validation and uniqueness errors.
+  */
 @RequestMapping("/profile")
 @Controller
 @RequiredArgsConstructor
@@ -27,6 +33,15 @@ public class ProfileController {
 
     private final ProfileService profileService;
 
+    /**
+     * Shows the profile edit form populated with the current user's data.
+     * <p>
+     * The method adds username, email and an empty ProfileUpdateDto to the model.
+     *
+     * @param authentication the current authentication principal
+     * @param model the model to populate for the view
+     * @return the logical view name for the profile page
+     */
     @GetMapping
     public String showProfileForm(Authentication authentication, Model model) {
         String username = authentication.getName();
@@ -37,6 +52,19 @@ public class ProfileController {
         return "profile";
     }
 
+    /**
+     * Processes profile update submissions and refreshes the security context on success.
+     * <p>
+     * Validation and uniqueness errors are captured and translated into model errors
+     * or flash messages as appropriate.
+     *
+     * @param newProfile the submitted profile update data
+     * @param authentication current authentication principal
+     * @param ra redirect attributes for flash messages
+     * @param model model for rendering errors when validation fails
+     * @param request servlet request used to update the session security context
+     * @return redirect to profile on success or the profile view when errors occur
+     */
     @PostMapping
     public String profileUpdate(@ModelAttribute("profile") ProfileUpdateDto newProfile, Authentication authentication,
                                 RedirectAttributes ra, Model model, HttpServletRequest request) {

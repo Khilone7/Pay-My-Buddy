@@ -56,19 +56,12 @@
             </thead>
             <tbody>
             <tr th:each="transaction : ${transactions}">
-                <!-- Afficher le nom du contact (sender ou receiver selon le cas) -->
                 <td th:text="${transaction.relation}"></td>
-
-                <!-- Description -->
                 <td class="description" th:text="${transaction.description}"></td>
-
-                <!-- Montant avec + ou - selon si c'est envoyé ou reçu -->
                 <td th:classappend="${transaction.type == 'Sent' ? 'Sent' : 'Received'}">
                     <span th:text="${transaction.type == 'Sent' ? '-' : '+'} + ${transaction.amount} + ' €'"></span>
                 </td>
             </tr>
-
-            <!-- Message si aucune transaction -->
             <tr th:if="${#lists.isEmpty(transactions)}">
                 <td colspan="3" style="text-align: center; color: #999;">
                     Aucune transaction pour le moment

@@ -5,6 +5,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
+/**
+ * Represents a monetary transaction between two users.
+ * <p>
+ * Stores amount, optional fee and description, and links to the sender and receiver users.
+ */
 @Data
 @Entity
 @Table(name = "transaction")

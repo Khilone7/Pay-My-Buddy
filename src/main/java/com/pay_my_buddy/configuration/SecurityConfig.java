@@ -7,6 +7,14 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+/**
+ * Security configuration for the application.
+ *
+ * <p>Defines HTTP security rules and authentication behavior. Exposes a
+ * SecurityFilterChain bean to configure request authorization, form-based
+ * login, logout handling, and default success/failure URLs. Also provides a
+ * BCryptPasswordEncoder bean for password hashing.</p>
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {

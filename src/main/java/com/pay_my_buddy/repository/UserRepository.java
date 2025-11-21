@@ -6,6 +6,11 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+/**
+ * Repository for User entities providing lookup by username and email.
+ * <p>
+ * Exposes convenience methods used for uniqueness checks and authentication.
+ */
 @Repository
 public interface UserRepository extends CrudRepository<User,Long> {
 

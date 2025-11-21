@@ -15,6 +15,12 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
+/**
+ * Registers new users and establishes authentication for them.
+ * <p>
+ * The service enforces unique username and email constraints, encodes the password,
+ * initializes the user's balance and sets the Spring Security authentication on success.
+ */
 @Service
 @RequiredArgsConstructor
 public class RegistrationService {
@@ -23,6 +29,16 @@ public class RegistrationService {
     private final BCryptPasswordEncoder passwordEncoder;
     private final CustomUserDetailsService customUserDetailsService;
 
+    /**
+     * Registers a new user using the provided RegistrationDto.
+     * <p>
+     * Throws UsernameAlreadyUsedException or EmailAlreadyUsedException if a duplicate is detected.
+     * On success, the new user is persisted with an encoded password and authenticated in the security context.
+     *
+     * @param req registration data containing username, email and password
+     * @throws UsernameAlreadyUsedException if the username already exists
+     * @throws EmailAlreadyUsedException if the email already exists
+     */
     @Transactional
     public void register(RegistrationDto req) {
 
@@ -33,7 +49,7 @@ public class RegistrationService {
             throw new UsernameAlreadyUsedException("Username '" + req.username() + "' already exists");
         }
         if (emailExists) {
-            throw new EmailAlreadyUsedException("Email '" + req.email() + "'already used");
+            throw new EmailAlreadyUsedException("Email '" + req.email() + "' already used");
         }
 
         User u = new User();
@@ -42,6 +58,8 @@ public class RegistrationService {
         u.setPassword(passwordEncoder.encode(req.password()));
         u.setMoney(BigDecimal.valueOf(0));
         userRepository.save(u);
+
+        // authenticate new user in security context
         UserDetails userDetails = customUserDetailsService.loadUserByUsername(req.username());
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authentication);

@@ -15,6 +15,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+/**
+ * Handles user profile updates and ensures the security context is refreshed after changes.
+ * <p>
+ * Validates username and password constraints, enforces uniqueness for username and email,
+ * and updates the authenticated principal after persisting changes.
+ */
 @Service
 @RequiredArgsConstructor
 public class ProfileService {
@@ -23,6 +29,20 @@ public class ProfileService {
     private final BCryptPasswordEncoder passwordEncoder;
     private final CustomUserDetailsService customUserDetailsService;
 
+    /**
+     * Updates the profile of the user identified by currentUsername using the provided data.
+     * <p>
+     * Performs validation on username and password, checks uniqueness of username and email,
+     * persists changes and updates the Spring Security authentication to reflect the new credentials.
+     *
+     * @param currentUsername the username of the user to update
+     * @param newProfile      the DTO containing new username, email and/or password
+     * @throws EntityNotFoundException      if the user cannot be found by currentUsername
+     * @throws InvalidUsernameException     if the provided username does not meet length constraints
+     * @throws UsernameAlreadyUsedException if the new username is already taken by another user
+     * @throws EmailAlreadyUsedException    if the new email is already taken by another user
+     * @throws InvalidPasswordException     if the provided password does not meet length constraints
+     */
     public void updateProfile(String currentUsername, ProfileUpdateDto newProfile) {
         User user = userRepository.findByUsername(currentUsername)
                 .orElseThrow(() -> new EntityNotFoundException("User not found with username: " + currentUsername));
@@ -55,6 +75,7 @@ public class ProfileService {
 
         userRepository.save(user);
 
+        //refresh authentication
         UserDetails userDetails = customUserDetailsService.loadUserByUsername(user.getUsername());
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -72,6 +93,15 @@ public class ProfileService {
         }
     }
 
+    /**
+     * Returns the email address for the user identified by username.
+     * <p>
+     * Fetches the user entity and returns its email, throwing if the user does not exist.
+     *
+     * @param username the username whose email is requested
+     * @return the email address associated with the given username
+     * @throws EntityNotFoundException if no user exists for the provided username
+     */
     public String getEmailByUsername(String username) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new EntityNotFoundException("User not found with username: " + username));
