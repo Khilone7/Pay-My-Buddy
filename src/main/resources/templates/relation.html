@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Pay My Buddy - Relation</title>
+    <link rel="stylesheet" th:href="@{/css/relation.css}">
+</head>
+<body>
+<header>
+    <div class="logo">Pay My Buddy</div>
+    <nav>
+        <ul>
+            <li><a href="/transfer">Transférer</a></li>
+            <li><a href="/profile">Profil</a></li>
+            <li><a href="/relation" class="active">Ajouter relation</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display: inline; margin: 0;">
+                    <button type="submit" class="logout">Se déconnecter</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<div class="flash">
+    <div th:if="${success}" class="msg success" th:text="${success}"></div>
+    <div th:if="${error}" class="msg error" th:text="${error}"></div>
+</div>
+
+<form th:action="@{/relation}" method="post">
+    <section class="search">
+        <div class="field">
+            <label for="email">Chercher une relation</label>
+            <input id="email" name="email" type="email" placeholder="Saisir une adresse mail">
+        </div>
+        <button type="submit" class="add">Ajouter</button>
+    </section>
+</form>
+</body>
+</html>

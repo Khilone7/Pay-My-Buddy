@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Connexion — Pay My Buddy</title>
+    <link rel="stylesheet" href="/css/login.css"/>
+</head>
+<body>
+<main>
+
+    <div class="card">
+
+        <div class="brand">Pay My Buddy</div>
+        <div th:if="${param.error}">Mot de passe ou identifiant incorrect</div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="fields">
+
+                <label for="username">Nom d’utilisateur </label>
+                <input id="username" name="username" type="text" placeholder="Username" />
+
+                <label for="password">Mot de passe</label>
+                <input id="password" name="password" type="password" placeholder="Mot de passe"/>
+
+                <a class="login-link" href="/register">S'inscrire</a>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Se connecter</button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

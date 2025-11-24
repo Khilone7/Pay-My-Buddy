@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Pay My Buddy - Mon profil</title>
+    <link rel="stylesheet" th:href="@{/css/profile.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo">Pay My Buddy</div>
+    <nav>
+        <ul>
+            <li><a href="/transfer">Transférer</a></li>
+            <li><a href="/profile" class="active">Profil</a></li>
+            <li><a href="/relation">Ajouter relation</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display: inline; margin: 0;">
+                    <button type="submit" class="logout">Se déconnecter</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<div class="flash">
+    <div th:if="${success}" class="msg success" th:text="${success}"></div>
+    <div th:if="${error}" class="msg error" th:text="${error}"></div>
+</div>
+
+<section class="profile">
+    <form th:action="@{/profile}" th:object="${profile}" method="post">
+        <div class="info">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" th:field="*{username}" type="text" th:placeholder="${username}">
+            </div>
+
+            <div class="field">
+                <label for="email">Mail</label>
+                <input id="email" th:field="*{email}" type="email" th:placeholder="${email}">
+            </div>
+
+            <div class="field">
+                <label for="password">Mot de passe</label>
+                <input id="password" th:field="*{password}" type="password" placeholder="********">
+            </div>
+        </div>
+        <button type="submit" class="action">Modifier</button>
+    </form>
+</section>
+</body>
+</html>

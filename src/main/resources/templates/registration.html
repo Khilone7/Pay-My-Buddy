@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Inscription — Pay My Buddy</title>
+    <link rel="stylesheet" th:href="@{/css/registration.css}"/>
+</head>
+<body>
+<main>
+    <div class="card">
+        <div class="brand">Pay My Buddy</div>
+        <form th:action="@{/register}" th:object="${registration}" method="post">
+            <div class="fields">
+
+                <label for="username">Nom d’utilisateur</label>
+                <input id="username" th:field="*{username}" type="text" placeholder="Username" />
+                <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error"></span>
+
+                <label for="email">Adresse e-mail</label>
+                <input id="email" th:field="*{email}" type="email" placeholder="Email" />
+                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></span>
+
+                <label for="password">Mot de passe</label>
+                <input id="password" th:field="*{password}" type="password" placeholder="Mot de passe" />
+                <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error"></span>
+
+                <a class="login-link" href="/login">Se connecter</a>
+            </div>
+            <div class="actions">
+                <button type="submit">S'inscrire</button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
