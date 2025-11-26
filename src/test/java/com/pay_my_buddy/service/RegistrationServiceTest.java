@@ -100,7 +100,7 @@ class RegistrationServiceTest {
         EmailAlreadyUsedException exception = assertThrows(EmailAlreadyUsedException.class, () ->
             registrationService.register(registrationDto));
 
-        assertEquals("Email 'john@test.com'already used", exception.getMessage());
+        assertEquals("Email 'john@test.com' already used", exception.getMessage());
         verify(userRepository, never()).save(any());
         verify(passwordEncoder, never()).encode(any());
         verify(customUserDetailsService, never()).loadUserByUsername(any());

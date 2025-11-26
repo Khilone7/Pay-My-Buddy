@@ -2,6 +2,7 @@ package com.pay_my_buddy.service;
 
 import com.pay_my_buddy.repository.UserRepository;
 import com.pay_my_buddy.repository.entity.User;
+import com.pay_my_buddy.service.exception.SelfAddException;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -92,15 +93,16 @@ class RelationServiceTest {
     }
 
     @Test
-    void addRelation_shouldNotAddRelation_whenTryingToAddSelf() {
+    void addRelation_shouldThrowSelfAddException_whenTryingToAddSelf() {
         // Given
         when(userRepository.findByUsername("john")).thenReturn(Optional.of(follower));
         when(userRepository.findByEmail("john@test.com")).thenReturn(Optional.of(follower));
 
-        // When
-        relationService.addRelation("john@test.com", "john");
+        // When & Then
+        SelfAddException exception = assertThrows(SelfAddException.class, () ->
+                relationService.addRelation("john@test.com", "john"));
 
-        // Then
+        assertTrue(exception.getMessage().contains("Vous ne pouvez pas vous ajouter vous-même comme relation."));
         assertEquals(0, follower.getRelation().size());
         verify(userRepository, never()).save(any());
     }
